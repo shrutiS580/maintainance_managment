@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industrial Maintenance Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">IM</div><div><strong>MaintenX</strong><small>Industrial Care</small></div></div>
+      <div class="menu-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="machines"><span>⚙</span> Machines</button>
+        <button class="nav-link" data-page="requests"><span>▤</span> Maintenance Requests</button>
+        <button class="nav-link" data-page="technicians"><span>♙</span> Technicians</button>
+        <button class="nav-link" data-page="history"><span>◷</span> Maintenance History</button>
+        <button class="nav-link" data-page="costs"><span>₹</span> Cost Details</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="admin-avatar">A</div><div><strong>Admin User</strong><small>Maintenance Staff</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle">☰</button>
+        <div><div class="eyebrow">INDUSTRIAL MAINTENANCE</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="online-label">System online</span><div class="top-avatar">A</div></div>
+      </header>
+
+      <section class="page active" id="dashboard">
+        <div class="welcome-row"><div><h2>Good morning, Admin 👋</h2><p>Here is what is happening across your facility today.</p></div><button class="primary-btn" data-open="requestModal">＋ New maintenance request</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total machines</span><span class="stat-icon blue">⚙</span></div><strong id="statMachines">24</strong><small>Registered in system</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Open requests</span><span class="stat-icon orange">▤</span></div><strong id="statOpen">08</strong><small>Need attention</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active technicians</span><span class="stat-icon green">♙</span></div><strong>06</strong><small>Currently available</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Repair expenses</span><span class="stat-icon purple">₹</span></div><strong>₹42,850</strong><small>This month</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Recent maintenance requests</h3><p>Latest reported machine issues</p></div><button class="text-btn" data-goto="requests">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Request ID</th><th>Machine</th><th>Problem</th><th>Priority</th><th>Status</th></tr></thead><tbody id="recentRequests"></tbody></table></div></article>
+          <article class="panel quick-panel"><div class="panel-heading"><div><h3>Quick actions</h3><p>Common tasks</p></div></div><button class="quick-action" data-goto="machines"><span>⚙</span><div><b>Manage machines</b><small>Add or update machine details</small></div><span>›</span></button><button class="quick-action" data-open="requestModal"><span>＋</span><div><b>Create request</b><small>Report a machine problem</small></div><span>›</span></button><button class="quick-action" data-goto="history"><span>◷</span><div><b>View history</b><small>Check previous maintenance</small></div><span>›</span></button></article>
+        </div>
+      </section>
+
+      <section class="page" id="machines">
+        <div class="section-toolbar"><div><h2>Machine management</h2><p>Maintain your registered machine records.</p></div><button class="primary-btn" data-open="machineModal">＋ Add machine</button></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Machine ID</th><th>Machine name</th><th>Location</th><th>Description</th><th>Actions</th></tr></thead><tbody id="machineRows"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="requests">
+        <div class="section-toolbar"><div><h2>Maintenance requests</h2><p>Track reported problems and repair progress.</p></div><button class="primary-btn" data-open="requestModal">＋ Create request</button></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Request ID</th><th>Machine</th><th>Problem</th><th>Priority</th><th>Assigned to</th><th>Status</th><th>Update</th></tr></thead><tbody id="requestRows"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="technicians">
+        <div class="section-toolbar"><div><h2>Technicians</h2><p>Technician directory and assignment overview.</p></div></div>
+        <div class="technician-grid">
+          <article class="tech-card"><div class="tech-avatar">RK</div><div><h3>Rahul Kumar</h3><p>Electrical technician</p><span class="pill success">Available</span></div></article>
+          <article class="tech-card"><div class="tech-avatar">SP</div><div><h3>Sunita Patil</h3><p>Mechanical technician</p><span class="pill success">Available</span></div></article>
+          <article class="tech-card"><div class="tech-avatar">AM</div><div><h3>Ajay More</h3><p>Hydraulic systems</p><span class="pill warning">On task</span></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="history">
+        <div class="section-toolbar"><div><h2>Maintenance history</h2><p>Completed and previous maintenance activities.</p></div></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Machine</th><th>Work performed</th><th>Technician</th><th>Result</th></tr></thead><tbody><tr><td>02 Dec 2026</td><td>CNC Machine 01</td><td>Lubrication and inspection</td><td>Rahul Kumar</td><td><span class="pill success">Completed</span></td></tr><tr><td>28 Nov 2026</td><td>Hydraulic Press</td><td>Hydraulic seal replacement</td><td>Ajay More</td><td><span class="pill success">Completed</span></td></tr><tr><td>21 Nov 2026</td><td>Conveyor Belt 02</td><td>Belt alignment</td><td>Sunita Patil</td><td><span class="pill success">Completed</span></td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="costs">
+        <div class="section-toolbar"><div><h2>Repair cost details</h2><p>Review expenses recorded for maintenance work.</p></div></div>
+        <div class="stats-grid cost-summary"><article class="stat-card"><span>Total expenses</span><strong>₹42,850</strong><small>Current month</small></article><article class="stat-card"><span>Recorded repairs</span><strong>12</strong><small>Cost entries</small></article><article class="stat-card"><span>Average repair cost</span><strong>₹3,571</strong><small>Per repair</small></article></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Cost ID</th><th>Request ID</th><th>Description</th><th>Amount</th><th>Expense date</th></tr></thead><tbody><tr><td>CST-001</td><td>REQ-101</td><td>Motor bearing replacement</td><td>₹5,500</td><td>02 Dec 2026</td></tr><tr><td>CST-002</td><td>REQ-102</td><td>Hydraulic oil and seal</td><td>₹3,250</td><td>28 Nov 2026</td></tr><tr><td>CST-003</td><td>REQ-103</td><td>Conveyor belt repair</td><td>₹2,800</td><td>21 Nov 2026</td></tr></tbody></table></div></article>
+      </section>
+      <footer>© 2026 MaintenX · Industrial Maintenance Management System</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="machineModal"><form class="modal" id="machineForm"><div class="modal-heading"><div><h2>Add machine</h2><p>Enter the machine information.</p></div><button type="button" class="close-btn" data-close>×</button></div><label>Machine name<input name="name" required placeholder="e.g. CNC Machine 03"></label><label>Location<input name="location" required placeholder="e.g. Production floor A"></label><label>Description<textarea name="description" placeholder="Short machine description"></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancel</button><button class="primary-btn">Save machine</button></div></form></div>
+
+  <div class="modal-backdrop" id="requestModal"><form class="modal" id="requestForm"><div class="modal-heading"><div><h2>Create maintenance request</h2><p>Report a machine problem for the maintenance team.</p></div><button type="button" class="close-btn" data-close>×</button></div><label>Machine<input name="machine" required placeholder="e.g. CNC Machine 01"></label><label>Problem description<textarea name="problem" required placeholder="Describe the issue"></textarea></label><label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancel</button><button class="primary-btn">Submit request</button></div></form></div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
