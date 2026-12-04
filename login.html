@@ -34,7 +34,6 @@
 
         </div>
 
-
         <!-- RIGHT PANEL -->
         <div class="right-panel">
 
@@ -48,8 +47,8 @@
                     Please sign in to continue
                 </p>
 
-
-                <form action="#" method="POST">
+                <!-- LOGIN FORM -->
+                <form id="loginForm">
 
                     <!-- USERNAME -->
                     <div class="input-box">
@@ -64,7 +63,6 @@
                         >
 
                     </div>
-
 
                     <!-- PASSWORD -->
                     <div class="input-box">
@@ -88,7 +86,6 @@
 
                     </div>
 
-
                     <!-- OPTIONS -->
                     <div class="options">
 
@@ -101,7 +98,6 @@
 
                     </div>
 
-
                     <!-- LOGIN BUTTON -->
                     <button type="submit" class="login-btn">
                         Sign In
@@ -109,19 +105,16 @@
 
                 </form>
 
-
                 <div class="or">
                     <span></span>
                     OR
                     <span></span>
                 </div>
 
-
                 <!-- TECHNICIAN LOGIN -->
                 <a href="#" class="technician-btn">
                     👤 Login as Technician
                 </a>
-
 
                 <p class="contact">
                     Don't have an account?
@@ -134,27 +127,30 @@
 
     </div>
 
-
-    <!-- PASSWORD VISIBILITY -->
+    <!-- JAVASCRIPT -->
     <script>
 
-        const password =
-            document.getElementById("password");
+        // Show and hide password
+        const password = document.getElementById("password");
 
-        const toggle =
-            document.getElementById("togglePassword");
+        const toggle = document.getElementById("togglePassword");
 
         toggle.addEventListener("click", function () {
 
             if (password.type === "password") {
-
                 password.type = "text";
-
             } else {
-
                 password.type = "password";
-
             }
+
+        });
+
+        // Redirect to dashboard after login
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            window.location.href = "dashboard.html";
 
         });
 
