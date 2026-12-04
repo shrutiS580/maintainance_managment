@@ -4,722 +4,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IMMS - Dashboard</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f4f7fb;
-            color: #172b4d;
-        }
-
-        .container {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* SIDEBAR */
-        .sidebar {
-            width: 240px;
-            background: #172b4d;
-            color: white;
-            padding: 20px 13px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 10px 15px 30px;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        .brand span {
-            font-size: 30px;
-        }
-
-        .sidebar ul {
-            list-style: none;
-        }
-
-        .sidebar ul li {
-            margin-bottom: 8px;
-        }
-
-        .sidebar ul li a {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            padding: 15px;
-            color: #e0e8f2;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 14px;
-        }
-
-        .sidebar ul li a:hover,
-        .sidebar ul li a.active {
-            background: #2869c7;
-            color: white;
-        }
-
-        .logout {
-            margin-top: auto;
-        }
-
-        /* MAIN CONTENT */
-        .main {
-            flex: 1;
-            min-width: 0;
-        }
-
-        /* TOPBAR */
-        .topbar {
-            height: 64px;
-            background: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 25px;
-            border-bottom: 1px solid #e1e8f0;
-        }
-
-        .topbar h2 {
-            font-size: 20px;
-        }
-
-        .admin {
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        /* CONTENT */
-        .content {
-            padding: 25px;
-        }
-
-        .welcome {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            gap: 15px;
-        }
-
-        .welcome h1 {
-            font-size: 25px;
-            margin-bottom: 7px;
-        }
-
-        .welcome p {
-            color: #718096;
-            font-size: 14px;
-        }
-
-        .date {
-            color: #53657b;
-            font-size: 14px;
-        }
-
-        /* SUMMARY CARDS */
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 17px;
-            margin-bottom: 22px;
-        }
-
-        .card {
-            padding: 22px 17px;
-            border-radius: 9px;
-            border: 1px solid #dce5ef;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            background: white;
-        }
-
-        .card-icon {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 26px;
-            flex-shrink: 0;
-        }
-
-        .blue { background: #e0edff; }
-        .red { background: #ffe1e1; }
-        .yellow { background: #fff0c9; }
-        .green { background: #d9f5e6; }
-
-        .card p {
-            font-size: 13px;
-            color: #53657b;
-            margin-bottom: 6px;
-        }
-
-        .card h2 {
-            font-size: 27px;
-        }
-
-        .card small {
-            display: block;
-            margin-top: 8px;
-            color: #8291a5;
-            font-size: 11px;
-        }
-
-        /* CHART SECTION */
-        .charts {
-            display: grid;
-            grid-template-columns: 1fr 1.15fr;
-            gap: 18px;
-            margin-bottom: 22px;
-        }
-
-        .panel {
-            background: white;
-            padding: 20px;
-            border: 1px solid #e0e7ef;
-            border-radius: 9px;
-            min-width: 0;
-        }
-
-        .panel h3 {
-            font-size: 16px;
-            margin-bottom: 25px;
-        }
-
-        /* DONUT CHART */
-        .donut-area {
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .donut {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            background: conic-gradient(
-                #f15b63 0% 12.5%,
-                #347fe5 12.5% 50%,
-                #f4ad32 50% 87.5%,
-                #50b783 87.5% 100%
-            );
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .donut-center {
-            width: 90px;
-            height: 90px;
-            background: white;
-            border-radius: 50%;
-        }
-
-        .legend {
-            display: flex;
-            flex-direction: column;
-            gap: 17px;
-            font-size: 13px;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
-
-        .dot {
-            width: 13px;
-            height: 13px;
-            border-radius: 50%;
-        }
-
-        .legend-item strong {
-            margin-left: auto;
-            padding-left: 15px;
-        }
-
-        /* BAR CHART */
-        .bar-chart {
-            height: 220px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-            border-bottom: 1px solid #cbd5e1;
-            padding: 0 10px;
-            gap: 15px;
-        }
-
-        .bar-column {
-            height: 100%;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .bar {
-            width: 65%;
-            max-width: 80px;
-            border-radius: 5px 5px 0 0;
-            position: relative;
-        }
-
-        .bar strong {
-            position: absolute;
-            top: -23px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 13px;
-        }
-
-        .bar-label {
-            font-size: 12px;
-            margin-bottom: 8px;
-            white-space: nowrap;
-        }
-
-        .plant-a { height: 55%; background: #347fe5; }
-        .plant-b { height: 28%; background: #50b783; }
-        .plant-c { height: 28%; background: #f4ad32; }
-        .warehouse { height: 28%; background: #9b70dc; }
-
-        /* REQUEST TABLE */
-        .table-panel {
-            background: white;
-            padding: 20px;
-            border: 1px solid #e0e7ef;
-            border-radius: 9px;
-            overflow-x: auto;
-        }
-
-        .table-heading {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
-        }
-
-        .table-heading h3 {
-            font-size: 16px;
-        }
-
-        .table-heading a {
-            color: #2674d8;
-            text-decoration: none;
-            font-size: 13px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 750px;
-            font-size: 12px;
-        }
-
-        th {
-            background: #f2f5f9;
-            color: #53657b;
-            text-align: left;
-            padding: 13px 10px;
-        }
-
-        td {
-            padding: 13px 10px;
-            border-bottom: 1px solid #edf1f5;
-        }
-
-        .status {
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: bold;
-            display: inline-block;
-        }
-
-        .pending {
-            background: #ffe2e2;
-            color: #d83c45;
-        }
-
-        .assigned {
-            background: #fff0c9;
-            color: #bd8110;
-        }
-
-        .progress {
-            background: #e0edff;
-            color: #2674d8;
-        }
-
-        .completed {
-            background: #d9f5e6;
-            color: #24935c;
-        }
-
-        .view-btn {
-            padding: 6px 18px;
-            background: white;
-            color: #2674d8;
-            border: 1px solid #2674d8;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .view-btn:hover {
-            background: #2674d8;
-            color: white;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 1100px) {
-            .cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 850px) {
-            .container {
-                flex-direction: column;
-            }
-
-            .sidebar {
-                width: 100%;
-            }
-
-            .sidebar ul {
-                display: flex;
-                flex-wrap: wrap;
-            }
-
-            .sidebar ul li {
-                margin: 2px;
-            }
-
-            .logout {
-                margin-top: 10px;
-            }
-
-            .charts {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 550px) {
-            .content {
-                padding: 15px;
-            }
-
-            .cards {
-                grid-template-columns: 1fr;
-            }
-
-            .welcome {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .topbar h2 {
-                font-size: 15px;
-            }
-        }
-    </style>
+    <title>IMMS - Admin Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
 </head>
-
 <body>
 
-<div class="container">
-
-    <!-- SIDEBAR -->
+<div class="layout">
     <aside class="sidebar">
-
-        <div class="brand">
-            <span>🏭</span>
-            IMMS
-        </div>
-
-        <ul>
-            <li><a href="#" class="active">🏠 Dashboard</a></li>
-            <li><a href="#">⚙️ Machines</a></li>
-            <li><a href="#">📋 Maintenance Requests</a></li>
-            <li><a href="#">👥 Technicians</a></li>
-            <li><a href="#">🗂️ Maintenance History</a></li>
-            <li><a href="#">📊 Reports</a></li>
-        </ul>
-
-        <ul class="logout">
-            <li><a href="login.html">🚪 Logout</a></li>
-        </ul>
-
+        <h2>🏭 IMMS</h2>
+        <a class="active" href="dashboard.html">🏠 Dashboard</a>
+        <a href="#machines">⚙️ Machines</a>
+        <a href="#requests">📋 Maintenance Requests</a>
+        <a href="technician.html">👥 Technicians</a>
+        <a href="#history">🗂️ Maintenance History</a>
+        <a href="#reports">📊 Reports</a>
+        <a class="logout" href="login.html">🚪 Logout</a>
     </aside>
 
-
-    <!-- MAIN CONTENT -->
     <main class="main">
-
-        <!-- TOPBAR -->
         <header class="topbar">
-
             <h2>⚙ Industrial Maintenance Management System</h2>
-
-            <div class="admin">
-                🔔 &nbsp; 👤 Admin &nbsp;⌄
-            </div>
-
+            <span>🔔 &nbsp; 👤 Admin</span>
         </header>
 
-
         <section class="content">
-
-            <!-- WELCOME -->
             <div class="welcome">
-
                 <div>
                     <h1>Welcome, Admin</h1>
                     <p>Here is an overview of your machines and maintenance activities.</p>
                 </div>
-
-                <div class="date">📅 26 Oct 2026</div>
-
+                <span id="today"></span>
             </div>
 
-
-            <!-- SUMMARY CARDS -->
             <div class="cards">
-
-                <div class="card">
-                    <div class="card-icon blue">🏭</div>
-                    <div>
-                        <p>Total Machines</p>
-                        <h2>5</h2>
-                        <small>Registered machines</small>
-                    </div>
+                <div class="card blue">
+                    <p>Total Machines</p>
+                    <h2>5</h2>
+                    <small>Registered machines</small>
                 </div>
-
-                <div class="card">
-                    <div class="card-icon red">🔧</div>
-                    <div>
-                        <p>Total Requests</p>
-                        <h2>8</h2>
-                        <small>Maintenance requests</small>
-                    </div>
+                <div class="card red">
+                    <p>Total Requests</p>
+                    <h2>8</h2>
+                    <small>Maintenance requests</small>
                 </div>
-
-                <div class="card">
-                    <div class="card-icon yellow">🕒</div>
-                    <div>
-                        <p>In Progress</p>
-                        <h2>3</h2>
-                        <small>Requests in progress</small>
-                    </div>
+                <div class="card yellow">
+                    <p>In Progress</p>
+                    <h2>3</h2>
+                    <small>Requests in progress</small>
                 </div>
-
-                <div class="card">
-                    <div class="card-icon green">✓</div>
-                    <div>
-                        <p>Completed</p>
-                        <h2>3</h2>
-                        <small>Requests completed</small>
-                    </div>
+                <div class="card green">
+                    <p>Completed</p>
+                    <h2>3</h2>
+                    <small>Requests completed</small>
                 </div>
-
             </div>
 
-
-            <!-- CHARTS -->
-            <div class="charts">
-
-                <!-- DONUT CHART -->
+            <div class="panels">
                 <div class="panel">
-
                     <h3>Maintenance Requests by Status</h3>
-
-                    <div class="donut-area">
-
-                        <div class="donut">
-                            <div class="donut-center"></div>
-                        </div>
-
-                        <div class="legend">
-
-                            <div class="legend-item">
-                                <span class="dot" style="background:#f15b63"></span>
-                                Pending
-                                <strong>1</strong>
-                            </div>
-
-                            <div class="legend-item">
-                                <span class="dot" style="background:#f4ad32"></span>
-                                Assigned
-                                <strong>1</strong>
-                            </div>
-
-                            <div class="legend-item">
-                                <span class="dot" style="background:#347fe5"></span>
-                                In Progress
-                                <strong>3</strong>
-                            </div>
-
-                            <div class="legend-item">
-                                <span class="dot" style="background:#50b783"></span>
-                                Completed
-                                <strong>3</strong>
-                            </div>
-
-                        </div>
-
+                    <div class="donut"></div>
+                    <div class="legend">
+                        <p>🔴 Pending: 1</p>
+                        <p>🟠 Assigned: 1</p>
+                        <p>🔵 In Progress: 3</p>
+                        <p>🟢 Completed: 3</p>
                     </div>
-
                 </div>
 
-
-                <!-- BAR CHART -->
                 <div class="panel">
-
                     <h3>Machines by Location</h3>
-
-                    <div class="bar-chart">
-
-                        <div class="bar-column">
-                            <div class="bar plant-a">
-                                <strong>2</strong>
-                            </div>
-                            <div class="bar-label">Plant A</div>
-                        </div>
-
-                        <div class="bar-column">
-                            <div class="bar plant-b">
-                                <strong>1</strong>
-                            </div>
-                            <div class="bar-label">Plant B</div>
-                        </div>
-
-                        <div class="bar-column">
-                            <div class="bar plant-c">
-                                <strong>1</strong>
-                            </div>
-                            <div class="bar-label">Plant C</div>
-                        </div>
-
-                        <div class="bar-column">
-                            <div class="bar warehouse">
-                                <strong>1</strong>
-                            </div>
-                            <div class="bar-label">Warehouse</div>
-                        </div>
-
+                    <div class="bars">
+                        <div><span style="height: 100%"></span><p>Plant A</p><b>2</b></div>
+                        <div><span style="height: 50%"></span><p>Plant B</p><b>1</b></div>
+                        <div><span style="height: 50%"></span><p>Plant C</p><b>1</b></div>
+                        <div><span style="height: 50%"></span><p>Warehouse</p><b>1</b></div>
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- RECENT REQUESTS TABLE -->
-            <div class="table-panel">
-
-                <div class="table-heading">
-                    <h3>Recent Maintenance Requests</h3>
-                    <a href="#">View All →</a>
+            <div class="table-panel" id="requests">
+                <h3>Recent Maintenance Requests</h3>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Machine Name</th>
+                                <th>Problem</th>
+                                <th>Technician</th>
+                                <th>Status</th>
+                                <th>Reported Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>MR-001</td><td>CNC Machine 01</td><td>Motor not working</td><td>Amit Sharma</td><td>In Progress</td><td>06 Oct 2026</td></tr>
+                            <tr><td>MR-002</td><td>Compressor 02</td><td>High noise level</td><td>Rohit Patil</td><td>Assigned</td><td>07 Oct 2026</td></tr>
+                            <tr><td>MR-003</td><td>Generator 01</td><td>Overheating</td><td>Sneha More</td><td>Pending</td><td>08 Oct 2026</td></tr>
+                            <tr><td>MR-004</td><td>Lathe Machine 03</td><td>Tool wear</td><td>Amit Sharma</td><td>Completed</td><td>09 Oct 2026</td></tr>
+                            <tr><td>MR-005</td><td>Boiler 01</td><td>Pressure drop</td><td>Rohit Patil</td><td>Completed</td><td>10 Oct 2026</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>Request ID</th>
-                            <th>Machine Name</th>
-                            <th>Problem Description</th>
-                            <th>Technician</th>
-                            <th>Status</th>
-                            <th>Reported Date</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>MR-001</td>
-                            <td>CNC Machine 01</td>
-                            <td>Motor not working</td>
-                            <td>Amit Sharma</td>
-                            <td><span class="status progress">In Progress</span></td>
-                            <td>06 Oct 2026</td>
-                            <td><button class="view-btn">View</button></td>
-                        </tr>
-
-                        <tr>
-                            <td>MR-002</td>
-                            <td>Compressor 02</td>
-                            <td>High noise level</td>
-                            <td>Rohit Patil</td>
-                            <td><span class="status assigned">Assigned</span></td>
-                            <td>07 Oct 2026</td>
-                            <td><button class="view-btn">View</button></td>
-                        </tr>
-
-                        <tr>
-                            <td>MR-003</td>
-                            <td>Generator 01</td>
-                            <td>Overheating</td>
-                            <td>Sneha More</td>
-                            <td><span class="status pending">Pending</span></td>
-                            <td>08 Oct 2026</td>
-                            <td><button class="view-btn">View</button></td>
-                        </tr>
-
-                        <tr>
-                            <td>MR-004</td>
-                            <td>Lathe Machine 03</td>
-                            <td>Tool wear</td>
-                            <td>Amit Sharma</td>
-                            <td><span class="status completed">Completed</span></td>
-                            <td>09 Oct 2026</td>
-                            <td><button class="view-btn">View</button></td>
-                        </tr>
-
-                        <tr>
-                            <td>MR-005</td>
-                            <td>Boiler 01</td>
-                            <td>Pressure drop</td>
-                            <td>Rohit Patil</td>
-                            <td><span class="status completed">Completed</span></td>
-                            <td>10 Oct 2026</td>
-                            <td><button class="view-btn">View</button></td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
             </div>
-
         </section>
-
     </main>
-
 </div>
+
+<script>
+    document.getElementById("today").textContent =
+        "📅 " + new Date().toLocaleDateString();
+</script>
 
 </body>
 </html>
